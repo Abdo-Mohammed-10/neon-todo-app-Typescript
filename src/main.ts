@@ -16,7 +16,7 @@ if (!list || !form || !input) {
 }
 
 const todos: Todo[] = loadTodos();
-todos.forEach(renderTask);
+todos.forEach(t => renderTask(t));
 
 form.addEventListener('submit', (e: SubmitEvent) => {
   e.preventDefault();
@@ -94,6 +94,7 @@ function updateStyles(item: HTMLLIElement, completed: boolean) {
     textSpan!.style.textDecoration = "line-through";
     textSpan!.style.opacity = "0.5";
     item.style.borderColor = "#00d2ff"; 
+  } else {
     textSpan!.style.textDecoration = "none";
     textSpan!.style.opacity = "1";
     item.style.borderColor = "transparent";
